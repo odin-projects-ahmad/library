@@ -6,12 +6,14 @@ const library = {
     this.cacheDOM();
     this.bindEvents();
   },
-  dialogs: { ...getFormDialog(), ...getInfoDialog() },
+  formDialog: getFormDialog(),
+  infoDialog: getInfoDialog(),
+  // dialogs: { ...getFormDialog(), ...getInfoDialog() },
   cacheDOM: function () {
     this.addBookBtn = document.querySelector("#add-book-btn");
     this.booksTable = document.querySelector(".books>tbody");
 
-    this.bookForm = this.dialogs.formDialog.querySelector("form");
+    this.bookForm = this.formDialog.dialog.querySelector("form");
     this.cancelBtn = this.bookForm.querySelector("#cancel-btn");
 
     // Book Form Controls
@@ -21,8 +23,8 @@ const library = {
     this.completedCheckbox = this.bookForm.querySelector("#completed");
   },
   attachDialogsToDOM: function () {
-    document.body.appendChild(this.dialogs.formDialog);
-    document.body.appendChild(this.dialogs.infoDialog);
+    document.body.appendChild(this.formDialog.dialog);
+    document.body.appendChild(this.infoDialog.dialog);
   },
   addBook: function (book) {
     this.myBooks.push(book);
@@ -56,11 +58,12 @@ const library = {
     this.booksTable.addEventListener("click", this.handleTableClicks.bind(this));
   },
   renderAddBookDialog: function () {
-    this.dialogs.setDialogType("add-book");
-    this.dialogs.formDialog.showModal();
+    this.formDialog.setDialogType("add-book");
+    this.formDialog.dialog.showModal();
   },
   closeFormDialog: function () {
-    this.dialogs.formDialog.close();
+    this.bookForm.reset();
+    this.formDialog.dialog.close();
   },
   handleFormSubmit: function (e) {
 
@@ -75,7 +78,7 @@ const library = {
     const pages = this.pagesInput.value;
     const completed = this.completedCheckbox.checked;
 
-    const dialogType = this.dialogs.getDialogType();
+    const dialogType = this.formDialog.getDialogType();
 
     switch (dialogType) {
       case 'add-book': {
@@ -91,7 +94,7 @@ const library = {
       }
       case 'edit-book': {
         // bookId has been added by the renderEditBookDialog
-        const bookId = this.dialogs.formDialog.dataset.bookId;
+        const bookId = this.formDialog.dialog.dataset.bookId;
         const book = this.myBooks.find(book => book.id === bookId);
 
         book.title = title;
@@ -151,9 +154,9 @@ const library = {
     const book = this.myBooks.find(book => book.id === bookId);
 
     // Prepare form dialog for editing  book
-    this.dialogs.setDialogType('edit-book');
+    this.formDialog.setDialogType('edit-book');
     // This will be used by form submission handler
-    this.dialogs.formDialog.dataset.bookId = bookId;
+    this.formDialog.dialog.dataset.bookId = bookId;
 
     // Set the values of input elements to book's current values
     this.titleInput.value = book.title;
@@ -161,7 +164,7 @@ const library = {
     this.pagesInput.value = book.pages;
     this.completedCheckbox.checked = book.completed;
 
-    this.dialogs.formDialog.showModal();
+    this.formDialog.dialog.showModal();
   },
   deleteBook: function (bookId) {
     // Remove book from myBooks
@@ -185,8 +188,8 @@ const library = {
   },
   renderInfoDialog: function (bookId) {
     const book = this.myBooks.find(book => book.id === bookId);
-    this.dialogs.setBook(book);
-    this.dialogs.infoDialog.showModal();
+    this.infoDialog.setBook(book);
+    this.infoDialog.dialog.showModal();
   }
 }
 
@@ -196,9 +199,9 @@ function getFormDialog() {
   // 1. add-book
   // 2. edit-book
 
-  const formDialog = document.createElement('dialog')
+  const dialog = document.createElement('dialog')
 
-  formDialog.innerHTML = `
+  dialog.innerHTML = `
     <form id="book-form" method="dialog">    
       
       <!-- This will be updated based on dialogType --->
@@ -232,8 +235,8 @@ function getFormDialog() {
     </form>
   `;
 
-  const formTitle = formDialog.querySelector("#form-title");
-  const submitBtnTitle = formDialog.querySelector("#submit-btn");
+  const formTitle = dialog.querySelector("#form-title");
+  const submitBtnTitle = dialog.querySelector("#submit-btn");
 
   let dialogType;
 
@@ -256,16 +259,16 @@ function getFormDialog() {
   const getDialogType = () => dialogType;
 
   return {
-    formDialog,
+    dialog,
     setDialogType,
     getDialogType
   }
 }
 
 function getInfoDialog() {
-  const infoDialog = document.createElement('dialog')
+  const dialog = document.createElement('dialog')
 
-  infoDialog.innerHTML = `
+  dialog.innerHTML = `
     <h2>Book Info</h2>
       
     <h3>Title</h3>
@@ -281,10 +284,10 @@ function getInfoDialog() {
     <p id="info-completed"></p>
   `;
 
-  const infoTitle = infoDialog.querySelector("#info-title");
-  const infoAuthor = infoDialog.querySelector("#info-author");
-  const infoPages = infoDialog.querySelector("#info-pages");
-  const infoCompleted = infoDialog.querySelector("#info-completed");
+  const infoTitle = dialog.querySelector("#info-title");
+  const infoAuthor = dialog.querySelector("#info-author");
+  const infoPages = dialog.querySelector("#info-pages");
+  const infoCompleted = dialog.querySelector("#info-completed");
 
   const setBook = book => { 
     const [id, title, author, pages, completed] = Object.values(book);
@@ -296,7 +299,7 @@ function getInfoDialog() {
   }
 
   return {
-    infoDialog,
+    dialog,
     setBook
   }
 }
