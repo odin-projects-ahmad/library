@@ -91,6 +91,7 @@ h6 {
     overflow: hidden;
     border-collapse: collapse;
     font-size: 1rem;
+    cursor: pointer;
 }
 
 .books th,
