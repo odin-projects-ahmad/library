@@ -101,7 +101,7 @@ renderBooks();
 // References
 const addBookBtn = document.querySelector("#add-book-btn");
 
-const bookDialog = document.querySelector("#book-dialog");
+const addUpdateBookDialog = document.querySelector("#add-update-book-dialog");
 const bookForm = document.querySelector("#book-form");
 const bookFormTitle = document.querySelector("#form-title");
 
@@ -145,7 +145,7 @@ const bookFormElements = [...bookForm.elements].
     }, {});
 
 bookFormElements.cancelFormBtn.addEventListener("click", () => {
-    bookDialog.close();
+    addUpdateBookDialog.close();
 })
 
 addBookBtn.addEventListener("click", () => {
@@ -155,7 +155,7 @@ addBookBtn.addEventListener("click", () => {
 
     // This will be used by form submission handler
     bookForm.dataset.form = "add-book";
-    bookDialog.showModal();
+    addUpdateBookDialog.showModal();
 })
 
 bookForm.addEventListener("submit", (e) => {
@@ -182,7 +182,7 @@ bookForm.addEventListener("submit", (e) => {
         addBookToLibrary(title, author, pages, haveRead);
         renderBooks();
         bookForm.reset();
-        bookDialog.close();
+        addUpdateBookDialog.close();
     }
     // If form is for editing book details
     else if (bookForm.dataset.form === "edit-book") {
@@ -195,14 +195,14 @@ bookForm.addEventListener("submit", (e) => {
         }
 
         // BookId has been added by the edit button click handler
-        const bookId = bookDialog.dataset.bookId;
+        const bookId = addUpdateBookDialog.dataset.bookId;
         // Find index of book with specified bookId
         const bookIndex = myLibrary.findIndex(book => book.id === bookId);
 
         myLibrary[bookIndex] = { ...myLibrary[bookIndex], title, author, pages, haveRead };
         renderBooks();
         bookForm.reset();
-        bookDialog.close();
+        addUpdateBookDialog.close();
     }
 });
 
@@ -229,7 +229,7 @@ booksTable.addEventListener("click", (e) => {
 
             let editBookId = target.closest("tr").dataset.bookId;
             // This bookId will be used by the bookForm to update the correct book's info
-            bookDialog.dataset.bookId = editBookId;
+            addUpdateBookDialog.dataset.bookId = editBookId;
 
             const book = myLibrary.find(book => book.id === editBookId);
 
@@ -243,7 +243,7 @@ booksTable.addEventListener("click", (e) => {
             bookFormElements.pagesInput.value = book.pages;
             bookFormElements.haveReadInput.checked = book.haveRead;
 
-            bookDialog.showModal();
+            addUpdateBookDialog.showModal();
         }
     }
 
