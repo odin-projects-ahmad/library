@@ -228,7 +228,9 @@ function getFormDialog() {
       </div>
 
       <div class="form-btns">
-        <button id="cancel-btn">Cancel</button>
+        <!-- Specify button type so that the browser doesn't try to validate the required fields. -->
+        <!-- This button will close the dialog and form so validation will fail. -->
+        <button type="button" id="cancel-btn">Cancel</button>
         <!-- This will ba updated based on dialogType -->
         <button type="submit" id="submit-btn"></button>
       </div>
