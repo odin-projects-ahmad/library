@@ -14,38 +14,6 @@
 
         <button id="add-book-btn">Add New Book</button>
 
-        <dialog id="add-update-book-dialog">
-            <form id="book-form" method="dialog">
-                
-                <h2 id="form-title">Add New Book</h2>
-
-                <div class="input-container">
-                    <label for="title">Title:</label>
-                    <input type="text" name="title" id="title" required autofocus>
-                </div>
-
-                <div class="input-container">
-                    <label for="author">Author:</label>
-                    <input type="text" required name="author" id="author">
-                </div>
-
-                <div class="input-container">
-                    <label for="pages">Pages:</label>
-                    <input type="number" name="pages" required id="pages" pattern="[0-9]+">
-                </div>
-
-                <div class="checkbox-container">
-                    <label for="have-read">Have Read</label>
-                    <input type="checkbox" name="have-read" id="have-read">
-                </div>
-
-                <div class="form-btns">
-                    <button id="cancel-form-btn">Cancel</button>
-                    <button type="submit" id="submit-form-btn">Add Book</button>
-                </div>
-            </form>
-        </dialog>
-
         <table class="books">
             <thead>
                 <th>Title</th>
@@ -59,7 +27,7 @@
         </table>
     </div>
 
-    <script src="script.js"></script>
+    <script src="refactor.js"></script>
 </body>
 
 </html>
